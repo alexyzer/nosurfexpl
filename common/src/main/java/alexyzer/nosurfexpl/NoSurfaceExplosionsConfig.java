@@ -34,7 +34,7 @@ public class NoSurfaceExplosionsConfig {
 
     @Config(name = NoSurfaceExplosions.MOD_ID)
     public static class Data implements ConfigData {
-        public int PROTECTION_DEPTH = 3;
+        public int PROTECTION_DEPTH = 10;
         public boolean PROTECT_OCEAN_FLOOR = true;
         public List<String> DIMENSION_FILTER = List.of();
 
