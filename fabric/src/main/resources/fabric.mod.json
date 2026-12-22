@@ -8,8 +8,8 @@
     "alexyzer"
   ],
   "contact": {
-    "homepage": "https://fabricmc.net/",
-    "sources": "https://github.com/FabricMC/fabric-example-mod"
+    "sources": "https://github.com/alexyzer/nosurfexpl",
+    "issues": "https://github.com/alexyzer/nosurfexpl/issues"
   },
   "license": "CC0-1.0",
   "icon": "assets/nosurfexpl/icon.png",

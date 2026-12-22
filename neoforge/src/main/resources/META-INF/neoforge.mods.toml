@@ -1,6 +1,6 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
-#issueTrackerURL = ""
+issueTrackerURL = "https://github.com/alexyzer/nosurfexpl/issues"
 license = "CC0-1.0"
 
 [[mods]]
@@ -12,6 +12,7 @@ description = '''
 Prevents explosion block damage on world surface.
 '''
 #logoFile = ""
+displayURL = "https://github.com/alexyzer/nosurfexpl"
 
 [[dependencies.nosurfexpl]]
 modId = "neoforge"
