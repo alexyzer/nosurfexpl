@@ -43,14 +43,12 @@ public abstract class ExplosionMixin {
             ParticleOptions smallExplosionParticles, ParticleOptions largeExplosionParticles, Holder<SoundEvent> explosionSound,
             CallbackInfo ci
     ) {
-        // Apply Dimension Filter
-        if (NoSurfaceExplosionsConfig.shouldSkipDimension(level)) return;
-        // Keep Wind Charge explosions
-        if (blockInteraction == Explosion.BlockInteraction.TRIGGER_BLOCK) return;
-        // Only apply to underground explosions
-        if (nosurfexpl$isBelowSurface(Mth.floor(x), Mth.floor(y), Mth.floor(z))) return;
+        var config = NoSurfaceExplosionsConfig.get();
+        if (nosurfexpl$shouldSkip(config)) return;
 
-        this.blockInteraction = Explosion.BlockInteraction.KEEP;
+        // Only apply to surface explosions
+        if (!nosurfexpl$isBelowSurface(Mth.floor(x), Mth.floor(y), Mth.floor(z), config))
+            this.blockInteraction = Explosion.BlockInteraction.KEEP;
     }
 
     @Inject(
@@ -58,27 +56,32 @@ public abstract class ExplosionMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/Util;shuffle(Ljava/util/List;Lnet/minecraft/util/RandomSource;)V")
     )
     private void excludeSurfaceBlocks(CallbackInfo ci) {
-        // Apply Dimension Filter
-        if (NoSurfaceExplosionsConfig.shouldSkipDimension(level)) return;
-        // Keep Wind Charge explosions
-        if (blockInteraction == Explosion.BlockInteraction.TRIGGER_BLOCK) return;
+        var config = NoSurfaceExplosionsConfig.get();
+        if (nosurfexpl$shouldSkip(config)) return;
 
         var positions = toBlow.toArray(new BlockPos[toBlow.size()]);
         toBlow.clear();
         for (BlockPos pos : positions) {
-            if (nosurfexpl$isBelowSurface(pos.getX(), pos.getY(), pos.getZ()))
+            if (nosurfexpl$isBelowSurface(pos.getX(), pos.getY(), pos.getZ(), config))
                 toBlow.add(pos);
         }
     }
 
     @Unique
-    private boolean nosurfexpl$isBelowSurface(int x, int y, int z) {
-        var config = NoSurfaceExplosionsConfig.get();
-
+    private boolean nosurfexpl$isBelowSurface(int x, int y, int z, NoSurfaceExplosionsConfig.Data config) {
         var height = this.level.getHeight(MOTION_BLOCKING_NO_LEAVES, x, z);
         if (config.PROTECT_OCEAN_FLOOR)
             height = Math.min(height, this.level.getHeight(OCEAN_FLOOR, x, z));
 
         return (height - y) > config.PROTECTION_DEPTH;
+    }
+
+    @Unique
+    private boolean nosurfexpl$shouldSkip(NoSurfaceExplosionsConfig.Data config) {
+        // Keep Wind Charge explosions
+        if (blockInteraction == Explosion.BlockInteraction.TRIGGER_BLOCK) return true;
+        // Apply Dimension Filter
+        var filter = config.getDimensionReslocs();
+        return !(filter.isEmpty() || filter.contains(level.dimension().location()));
     }
 }

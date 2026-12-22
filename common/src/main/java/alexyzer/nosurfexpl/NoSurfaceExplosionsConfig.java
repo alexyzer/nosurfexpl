@@ -11,7 +11,6 @@ import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.Level;
 
 import java.util.List;
 import java.util.Optional;
@@ -22,11 +21,6 @@ public class NoSurfaceExplosionsConfig {
 
     public static Data get() {
         return AutoConfig.getConfigHolder(Data.class).getConfig();
-    }
-
-    public static boolean shouldSkipDimension(Level level) {
-        var dimResLocs = get().getDimensionReslocs();
-        return !(dimResLocs.isEmpty() | dimResLocs.contains(level.dimension().location()));
     }
 
     // Because I can't have transient data in ConfigData
