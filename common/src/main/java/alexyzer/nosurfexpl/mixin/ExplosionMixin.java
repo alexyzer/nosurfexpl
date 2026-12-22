@@ -18,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import static net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK;
 import static net.minecraft.world.level.levelgen.Heightmap.Types.*;
 
 @Mixin(Explosion.class)
@@ -78,8 +79,10 @@ public abstract class ExplosionMixin {
 
     @Unique
     private boolean nosurfexpl$shouldSkip(NoSurfaceExplosionsConfig.Data config) {
+        // Inapplicable in roofed dimensions
+        if (level.dimensionType().hasCeiling()) return true;
         // Keep Wind Charge explosions
-        if (blockInteraction == Explosion.BlockInteraction.TRIGGER_BLOCK) return true;
+        if (blockInteraction == TRIGGER_BLOCK) return true;
         // Apply Dimension Filter
         var filter = config.getDimensionReslocs();
         return !(filter.isEmpty() || filter.contains(level.dimension().location()));
