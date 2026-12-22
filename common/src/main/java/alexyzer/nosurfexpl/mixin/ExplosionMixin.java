@@ -1,5 +1,6 @@
 package alexyzer.nosurfexpl.mixin;
 
+import alexyzer.nosurfexpl.NoSurfaceExplosionsConfig;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -17,7 +18,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import static alexyzer.nosurfexpl.NoSurfaceExplosionsConfig.*;
 import static net.minecraft.world.level.levelgen.Heightmap.Types.*;
 
 @Mixin(Explosion.class)
@@ -69,8 +69,12 @@ public abstract class ExplosionMixin {
 
     @Unique
     private boolean nosurfexpl$isBelowSurface(int x, int y, int z) {
+        var config = NoSurfaceExplosionsConfig.get();
+
         var height = this.level.getHeight(MOTION_BLOCKING_NO_LEAVES, x, z);
-        if (PROTECT_OCEAN_FLOOR) height = Math.min(height, this.level.getHeight(OCEAN_FLOOR, x, z));
-        return (height - y) > PROTECTION_DEPTH;
+        if (config.PROTECT_OCEAN_FLOOR)
+            height = Math.min(height, this.level.getHeight(OCEAN_FLOOR, x, z));
+
+        return (height - y) > config.PROTECTION_DEPTH;
     }
 }

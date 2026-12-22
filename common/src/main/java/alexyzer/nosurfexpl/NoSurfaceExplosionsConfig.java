@@ -10,10 +10,16 @@ import net.minecraft.network.chat.Component;
 
 @Config(name = NoSurfaceExplosions.MOD_ID)
 public class NoSurfaceExplosionsConfig implements ConfigData {
-    public static int PROTECTION_DEPTH = 3;
-    public static boolean PROTECT_OCEAN_FLOOR = true;
+    public int PROTECTION_DEPTH = 3;
+    public boolean PROTECT_OCEAN_FLOOR = true;
+
+    public static NoSurfaceExplosionsConfig get() {
+        return AutoConfig.getConfigHolder(NoSurfaceExplosionsConfig.class).getConfig();
+    }
 
     public static Screen createConfigScreen(Screen parent) {
+        var data = get();
+
         var config = ConfigBuilder.create()
                 .setParentScreen(parent)
                 .setTitle(Component.literal("No Surface Explosions Config"));
@@ -22,15 +28,15 @@ public class NoSurfaceExplosionsConfig implements ConfigData {
         var entryBuilder = ConfigEntryBuilder.create();
 
         entries.addEntry(entryBuilder
-                .startIntField(Component.literal("Protection Depth"), PROTECTION_DEPTH)
-                .setSaveConsumer(v -> PROTECTION_DEPTH = v)
+                .startIntField(Component.literal("Protection Depth"), data.PROTECTION_DEPTH)
+                .setSaveConsumer(v -> data.PROTECTION_DEPTH = v)
                 .setMin(0)
                 .build()
         );
 
         entries.addEntry(entryBuilder
-                .startBooleanToggle(Component.literal("Protect Ocean Floor"), PROTECT_OCEAN_FLOOR)
-                .setSaveConsumer(v -> PROTECT_OCEAN_FLOOR = v)
+                .startBooleanToggle(Component.literal("Protect Ocean Floor"), data.PROTECT_OCEAN_FLOOR)
+                .setSaveConsumer(v -> data.PROTECT_OCEAN_FLOOR = v)
                 .build()
         );
 
