@@ -70,7 +70,7 @@ public abstract class ExplosionMixin {
     @Unique
     private boolean nosurfexpl$isBelowSurface(int x, int y, int z) {
         var height = this.level.getHeight(MOTION_BLOCKING_NO_LEAVES, x, z);
-        if (PROTECT_OCEAN_FLOOR) height = Math.max(height, this.level.getHeight(OCEAN_FLOOR, x, z));
+        if (PROTECT_OCEAN_FLOOR) height = Math.min(height, this.level.getHeight(OCEAN_FLOOR, x, z));
         return (height - y) > PROTECTION_DEPTH;
     }
 }
