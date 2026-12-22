@@ -17,6 +17,9 @@
   "entrypoints": {
     "main": [
       "alexyzer.nosurfexpl.fabric.NoSurfaceExplosionsFabric"
+    ],
+    "modmenu": [
+      "alexyzer.nosurfexpl.fabric.ModMenuIntegration"
     ]
   },
   "mixins": [
