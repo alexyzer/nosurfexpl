@@ -11,7 +11,7 @@ authors = "alexyzer"
 description = '''
 Prevents explosion block damage on world surface.
 '''
-#logoFile = ""
+logoFile = "nosurfexpl.png"
 displayURL = "https://github.com/alexyzer/nosurfexpl"
 
 [[dependencies.nosurfexpl]]
