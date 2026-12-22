@@ -26,12 +26,12 @@
     "nosurfexpl.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.20.1",
-    "java": ">=21",
-    "fabric-api": "*"
+    "fabricloader": "*",
     "minecraft": ">=1.21 <=1.21.1",
+    "java": ">=21",
+    "cloth-config": "*"
   },
   "suggests": {
-    "another-mod": "*"
+    "modmenu": "*"
   }
 }

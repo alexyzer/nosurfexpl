@@ -27,5 +27,10 @@ versionRange = "[1.21,1.21.1]"
 ordering = "NONE"
 side = "BOTH"
 
+[[dependencies.nosurfexpl]]
+modId = "cloth_config"
+type = "required"
+side = "BOTH"
+
 [[mixins]]
 config = "nosurfexpl.mixins.json"
