@@ -1,6 +1,6 @@
 package alexyzer.nosurfexpl;
 
-public final class ExampleMod {
+public final class NoSurfaceExplosions {
     public static final String MOD_ID = "nosurfexpl";
 
     public static void init() {

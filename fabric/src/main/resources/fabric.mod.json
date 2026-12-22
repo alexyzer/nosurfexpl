@@ -16,7 +16,7 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "alexyzer.nosurfexpl.fabric.ExampleModFabric"
+      "alexyzer.nosurfexpl.fabric.NoSurfaceExplosionsFabric"
     ]
   },
   "mixins": [
