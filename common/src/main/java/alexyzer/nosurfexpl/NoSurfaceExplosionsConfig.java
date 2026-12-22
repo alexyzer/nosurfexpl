@@ -16,6 +16,8 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 import java.util.Optional;
 
+import static net.minecraft.network.chat.Component.literal;
+
 public class NoSurfaceExplosionsConfig {
 
     public static Data get() {
@@ -62,34 +64,44 @@ public class NoSurfaceExplosionsConfig {
 
             var config = ConfigBuilder.create()
                     .setParentScreen(parent)
-                    .setTitle(Component.literal("No Surface Explosions Config"));
+                    .setTitle(literal("No Surface Explosions Config"));
 
             var entries = config.getOrCreateCategory(Component.empty());
             var entryBuilder = ConfigEntryBuilder.create();
 
             entries.addEntry(entryBuilder
-                    .startIntField(Component.literal("Protection Depth"), data.PROTECTION_DEPTH)
+                    .startIntField(literal("Protection Depth"), data.PROTECTION_DEPTH)
+                    .setTooltip(literal("Range from the Surface in which Blocks are Protected from Explosions."))
                     .setSaveConsumer(v -> data.PROTECTION_DEPTH = v)
                     .setMin(0)
                     .build()
             );
 
             entries.addEntry(entryBuilder
-                    .startBooleanToggle(Component.literal("Protect Ocean Floor"), data.PROTECT_OCEAN_FLOOR)
+                    .startBooleanToggle(literal("Protect Ocean Floor"), data.PROTECT_OCEAN_FLOOR)
+                    .setTooltip(literal(
+                            "Whether Ocean Floor is considered Surface.\n" +
+                            "Disabling this Permits Ocean Floor Damage."
+                    ))
                     .setSaveConsumer(v -> data.PROTECT_OCEAN_FLOOR = v)
                     .build()
             );
 
             entries.addEntry(entryBuilder
-                    .startStrList(Component.literal("Dimension Filter"), data.DIMENSION_FILTER)
+                    .startStrList(literal("Dimension Filter"), data.DIMENSION_FILTER)
+                    .setTooltip(literal(
+                            "Dimensions in which Protection applies.\n" +
+                            "Leave empty to set all."
+                    ))
                     .setSaveConsumer(v -> {
                         data.DIMENSION_FILTER = v;
                         data.updateDimFilterReslocs();
                     })
                     .setCellErrorSupplier(
                             dimension -> ResourceLocation.tryParse(dimension) == null
-                                    ? Optional.of(Component.literal("Expected Resource Location"))
-                                    : Optional.empty())
+                                    ? Optional.of(literal("Expected Resource Location"))
+                                    : Optional.empty()
+                    )
                     .build()
             );
 
