@@ -6,6 +6,8 @@ import me.shedaniel.autoconfig.ConfigData;
 import me.shedaniel.autoconfig.annotation.Config;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -53,43 +55,46 @@ public class NoSurfaceExplosionsConfig {
         }
     }
 
-    public static Screen createConfigScreen(Screen parent) {
-        var data = get();
+    @Environment(EnvType.CLIENT)
+    public static class Client {
+        public static Screen createConfigScreen(Screen parent) {
+            var data = get();
 
-        var config = ConfigBuilder.create()
-                .setParentScreen(parent)
-                .setTitle(Component.literal("No Surface Explosions Config"));
+            var config = ConfigBuilder.create()
+                    .setParentScreen(parent)
+                    .setTitle(Component.literal("No Surface Explosions Config"));
 
-        var entries = config.getOrCreateCategory(Component.empty());
-        var entryBuilder = ConfigEntryBuilder.create();
+            var entries = config.getOrCreateCategory(Component.empty());
+            var entryBuilder = ConfigEntryBuilder.create();
 
-        entries.addEntry(entryBuilder
-                .startIntField(Component.literal("Protection Depth"), data.PROTECTION_DEPTH)
-                .setSaveConsumer(v -> data.PROTECTION_DEPTH = v)
-                .setMin(0)
-                .build()
-        );
+            entries.addEntry(entryBuilder
+                    .startIntField(Component.literal("Protection Depth"), data.PROTECTION_DEPTH)
+                    .setSaveConsumer(v -> data.PROTECTION_DEPTH = v)
+                    .setMin(0)
+                    .build()
+            );
 
-        entries.addEntry(entryBuilder
-                .startBooleanToggle(Component.literal("Protect Ocean Floor"), data.PROTECT_OCEAN_FLOOR)
-                .setSaveConsumer(v -> data.PROTECT_OCEAN_FLOOR = v)
-                .build()
-        );
+            entries.addEntry(entryBuilder
+                    .startBooleanToggle(Component.literal("Protect Ocean Floor"), data.PROTECT_OCEAN_FLOOR)
+                    .setSaveConsumer(v -> data.PROTECT_OCEAN_FLOOR = v)
+                    .build()
+            );
 
-        entries.addEntry(entryBuilder
-                .startStrList(Component.literal("Dimension Filter"), data.DIMENSION_FILTER)
-                .setSaveConsumer(v -> {
-                    data.DIMENSION_FILTER = v;
-                    data.updateDimFilterReslocs();
-                })
-                .setCellErrorSupplier(
-                        dimension -> ResourceLocation.tryParse(dimension) == null
-                                ? Optional.of(Component.literal("Expected Resource Location"))
-                                : Optional.empty())
-                .build()
-        );
+            entries.addEntry(entryBuilder
+                    .startStrList(Component.literal("Dimension Filter"), data.DIMENSION_FILTER)
+                    .setSaveConsumer(v -> {
+                        data.DIMENSION_FILTER = v;
+                        data.updateDimFilterReslocs();
+                    })
+                    .setCellErrorSupplier(
+                            dimension -> ResourceLocation.tryParse(dimension) == null
+                                    ? Optional.of(Component.literal("Expected Resource Location"))
+                                    : Optional.empty())
+                    .build()
+            );
 
-        config.setSavingRunnable(() -> AutoConfig.getConfigHolder(Data.class).save());
-        return config.build();
+            config.setSavingRunnable(() -> AutoConfig.getConfigHolder(Data.class).save());
+            return config.build();
+        }
     }
 }

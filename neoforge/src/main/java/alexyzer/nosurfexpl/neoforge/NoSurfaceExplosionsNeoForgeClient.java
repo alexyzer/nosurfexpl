@@ -11,7 +11,7 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 public class NoSurfaceExplosionsNeoForgeClient {
     public NoSurfaceExplosionsNeoForgeClient(ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, (modContainer, parent) ->
-                NoSurfaceExplosionsConfig.createConfigScreen(parent)
+                NoSurfaceExplosionsConfig.Client.createConfigScreen(parent)
         );
     }
 }
