@@ -3,9 +3,9 @@
   "id": "nosurfexpl",
   "version": "${version}",
   "name": "No Surface Explosions",
-  "description": "This is an example description! Tell everyone what your mod is about!",
+  "description": "Prevents explosion block damage on world surface.",
   "authors": [
-    "Me!"
+    "alexyzer"
   ],
   "contact": {
     "homepage": "https://fabricmc.net/",
