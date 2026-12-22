@@ -6,6 +6,7 @@
   "client": [
   ],
   "mixins": [
+    "ExplosionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

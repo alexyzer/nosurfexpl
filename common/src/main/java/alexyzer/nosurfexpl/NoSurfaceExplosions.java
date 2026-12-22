@@ -1,9 +1,12 @@
 package alexyzer.nosurfexpl;
 
+import me.shedaniel.autoconfig.AutoConfig;
+import me.shedaniel.autoconfig.serializer.Toml4jConfigSerializer;
+
 public final class NoSurfaceExplosions {
     public static final String MOD_ID = "nosurfexpl";
 
     public static void init() {
-        // Write common init code here.
+        AutoConfig.register(NoSurfaceExplosionsConfig.class, Toml4jConfigSerializer::new);
     }
 }
