@@ -7,6 +7,6 @@ public final class NoSurfaceExplosions {
     public static final String MOD_ID = "nosurfexpl";
 
     public static void init() {
-        AutoConfig.register(NoSurfaceExplosionsConfig.class, Toml4jConfigSerializer::new);
+        AutoConfig.register(NoSurfaceExplosionsConfig.Data.class, Toml4jConfigSerializer::new);
     }
 }

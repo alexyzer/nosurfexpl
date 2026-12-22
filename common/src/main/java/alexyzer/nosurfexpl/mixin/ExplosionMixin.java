@@ -43,6 +43,8 @@ public abstract class ExplosionMixin {
             ParticleOptions smallExplosionParticles, ParticleOptions largeExplosionParticles, Holder<SoundEvent> explosionSound,
             CallbackInfo ci
     ) {
+        // Apply Dimension Filter
+        if (NoSurfaceExplosionsConfig.shouldSkipDimension(level)) return;
         // Keep Wind Charge explosions
         if (blockInteraction == Explosion.BlockInteraction.TRIGGER_BLOCK) return;
         // Only apply to underground explosions
@@ -56,6 +58,8 @@ public abstract class ExplosionMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/Util;shuffle(Ljava/util/List;Lnet/minecraft/util/RandomSource;)V")
     )
     private void excludeSurfaceBlocks(CallbackInfo ci) {
+        // Apply Dimension Filter
+        if (NoSurfaceExplosionsConfig.shouldSkipDimension(level)) return;
         // Keep Wind Charge explosions
         if (blockInteraction == Explosion.BlockInteraction.TRIGGER_BLOCK) return;
 
